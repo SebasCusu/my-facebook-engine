@@ -17,33 +17,37 @@ def main_menu(username):
     
     
 def user_session(eng: FacebookEngine, username: str) -> None:
-    while True:
-        print(f"\nWelcome, {username.capitalize()}")
-        main_menu(username)
+    try:
+        while True:
+            print(f"\nWelcome, {username.capitalize()}")
+            main_menu(username)
 
-        option = int(input(": "))
+            option = int(input(": "))
 
-        if option == 1:
-            post_content = input("Post Content: ")
-            post_date = datetime.now().strftime("%d/%m/%Y")
-            eng.create_post(username, post_content, post_date)
+            if option == 1:
+                post_content = input("Post Content: ")
+                post_date = datetime.now().strftime("%d/%m/%Y")
+                eng.create_post(username, post_content, post_date)
 
-        elif option == 2:
-            posts = eng.view_feed()
-            print(f"\nFeed: {posts}")
+            elif option == 2:
+                posts = eng.view_feed()
+                print(f"\nFeed: {posts}")
 
-        elif option == 3:
-            users_data = eng.account_data()
-            print("\nUsers Account Data")
-            print(users_data)
+            elif option == 3:
+                users_data = eng.account_data()
+                print("\nUsers Account Data")
+                print(users_data)
 
-        elif option == 4:
-            print("Leaving Facebook!")
-            break
+            elif option == 4:
+                print("Leaving Facebook!")
+                break
 
-        else:
-            print("Invalid option.")
-    
+            else:
+                print("Invalid option.")
+
+    except Exception as e:
+        print(e)
+        
 def main():
     try:
         eng = FacebookEngine()
